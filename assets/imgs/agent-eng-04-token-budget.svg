@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="'PingFang SC','Microsoft YaHei','Hiragino Sans GB',system-ui,sans-serif">
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text x="30" y="34" font-size="17" font-weight="700" fill="#334155">Token 预算 1,200，最后用了 2,236</text>
+  <text x="30" y="56" font-size="12.5" fill="#64748b">累计 Token（输入 + 输出）。预算在每次请求之前检查，请求本身花多少，要等响应回来才知道。</text>
+
+  <!-- budget line: x = 200 + tokens * 0.25 -->
+  <line x1="500" y1="74" x2="500" y2="300" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="506" y="86" font-size="12.5" fill="#dc2626">预算 1,200</text>
+
+  <g font-size="13.5" fill="#334155" text-anchor="end">
+    <text x="188" y="114">第 1 次请求后</text>
+    <text x="188" y="189">第 2 次请求后</text>
+    <text x="188" y="264">收尾回答后</text>
+  </g>
+
+  <rect x="200" y="95" width="81" height="28" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="200" y="170" width="303" height="28" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="200" y="245" width="559" height="28" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+
+  <g font-size="13.5" font-weight="700" fill="#1e293b">
+    <text x="290" y="114">323</text>
+    <text x="512" y="189">1,211</text>
+    <text x="768" y="264">2,236</text>
+  </g>
+  <g font-size="12.5" fill="#475569" stroke="#ffffff" stroke-width="5" paint-order="stroke">
+    <text stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" x="200" y="141">第 2 次请求前检查：323 &lt; 1,200，放行；这次请求花了 888。</text>
+    <text stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" x="200" y="216">第 3 次请求前检查：1,211 ≥ 1,200，停止，转入收尾。</text>
+    <text stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" x="200" y="291">收尾不带工具，但要带上全部对话，又花了 1,025。</text>
+  </g>
+</svg>

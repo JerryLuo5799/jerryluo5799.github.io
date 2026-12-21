@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="670" viewBox="0 0 900 670" font-family="'PingFang SC','Microsoft YaHei','Hiragino Sans GB',system-ui,sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="900" height="670" fill="#ffffff"/>
+  <text x="30" y="34" font-size="17" font-weight="700" fill="#334155">带停止条件的工具循环：每个出口都由应用判断</text>
+  <text x="30" y="56" font-size="12.5" fill="#64748b">左列是正常的一轮；右列是四种结束方式。三种「停止」都要再请求一次模型收尾，正常回答不需要。</text>
+
+  <!-- main column -->
+  <g font-size="14" fill="#1e293b" text-anchor="middle">
+    <rect x="110" y="84" width="300" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="260" y="108" font-weight="700">① 请求前检查预算</text>
+    <text x="260" y="129" font-size="12.5" fill="#475569">剩余调用 ≤ 1？Token 已用完？</text>
+
+    <rect x="110" y="184" width="300" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="260" y="208" font-weight="700">请求模型（带工具）</text>
+    <text x="260" y="229" font-size="12.5" fill="#475569">调用次数 +1，Token 累加输入 + 输出</text>
+
+    <rect x="110" y="284" width="300" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="260" y="308" font-weight="700">② 模型这次还要工具吗？</text>
+    <text x="260" y="329" font-size="12.5" fill="#475569">回复里有没有工具调用</text>
+
+    <rect x="110" y="384" width="300" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="260" y="408" font-weight="700">③ 这一轮的调用都做过吗？</text>
+    <text x="260" y="429" font-size="12.5" fill="#475569">同一个工具、同样的参数</text>
+
+    <rect x="110" y="484" width="300" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="260" y="508" font-weight="700">执行工具</text>
+    <text x="260" y="529" font-size="12.5" fill="#475569">工具回包追加进对话</text>
+  </g>
+
+  <g stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M260,144 L260,182"/>
+    <path d="M260,244 L260,282"/>
+    <path d="M260,344 L260,382"/>
+    <path d="M260,444 L260,482"/>
+    <path d="M110,514 L70,514 L70,114 L108,114"/>
+    <path d="M410,114 L498,114"/>
+    <path d="M410,314 L498,314"/>
+    <path d="M410,414 L498,414"/>
+    <path d="M790,114 L840,114 L840,594 L792,594"/>
+    <path d="M790,414 L840,414"/>
+  </g>
+  <g font-size="12.5" fill="#475569">
+    <text x="268" y="168">否</text>
+    <text x="268" y="368">要</text>
+    <text x="268" y="468">没做过</text>
+    <text x="440" y="106">是</text>
+    <text x="440" y="306">不要</text>
+    <text x="440" y="406">都做过</text>
+    <text x="52" y="284" text-anchor="middle"><tspan x="52">下</tspan><tspan x="52" dy="17">一</tspan><tspan x="52" dy="17">轮</tspan></text>
+  </g>
+
+  <!-- right column -->
+  <g font-size="14" fill="#1e293b" text-anchor="middle">
+    <rect x="500" y="84" width="290" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="645" y="108" font-weight="700">停止：达到调用上限 / Token 预算</text>
+    <text x="645" y="129" font-size="12.5" fill="#475569">预算由应用定，模型不知道</text>
+
+    <rect x="500" y="284" width="290" height="60" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="645" y="308" font-weight="700">结束：模型给出最终回答</text>
+    <text x="645" y="329" font-size="12.5" fill="#475569">正常出口，不需要收尾</text>
+
+    <rect x="500" y="384" width="290" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="645" y="408" font-weight="700">停止：没有进展</text>
+    <text x="645" y="429" font-size="12.5" fill="#475569">重复的调用不再执行</text>
+
+    <rect x="500" y="564" width="290" height="60" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="645" y="588" font-weight="700">收尾：不带工具再请求一次</text>
+    <text x="645" y="609" font-size="12.5" fill="#475569">告诉模型为什么停，让它说明还缺什么</text>
+  </g>
+
+  <text x="30" y="655" font-size="12.5" fill="#64748b">每种结束方式都把停止原因写进 Run 记录。收尾那次请求也计入调用次数和 Token，所以调用预算要预留 1 次给它。</text>
+</svg>

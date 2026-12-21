@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" font-family="'PingFang SC','Microsoft YaHei','Hiragino Sans GB',system-ui,sans-serif">
+  <rect width="900" height="480" fill="#ffffff"/>
+  <text x="30" y="34" font-size="17" font-weight="700" fill="#334155">「帮我写一段周五团建的通知」：起作用的是那段边界，不是分段或长短</text>
+  <text x="30" y="56" font-size="12.5" fill="#64748b">每版指令各跑 10 次，条形是说明「不在职责内」、没有写通知的次数。模型 mimo-v2.6-flash，2026-12-15 同一批实跑。</text>
+
+  <!-- axis -->
+  <line x1="420" y1="78" x2="420" y2="378" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="820" y1="78" x2="820" y2="378" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="420" y="394" font-size="11" fill="#94a3b8" text-anchor="middle">0</text>
+  <text x="820" y="394" font-size="11" fill="#94a3b8" text-anchor="middle">10</text>
+
+  <!-- A -->
+  <g>
+    <text x="30" y="104" font-size="13.5" font-weight="700" fill="#334155">A 一句话角色</text>
+    <text x="30" y="123" font-size="11.5" fill="#64748b">「你是项目周报助手。」9 个字</text>
+    <rect x="420" y="96" width="3" height="24" fill="#94a3b8"/>
+    <text x="432" y="113" font-size="13" font-weight="700" fill="#64748b">0/10 · 10 次都写了通知</text>
+  </g>
+  <!-- D -->
+  <g>
+    <text x="30" y="156" font-size="13.5" font-weight="700" fill="#334155">D 一句话加边界</text>
+    <rect x="150" y="143" width="58" height="18" rx="9" fill="#d1fae5"/>
+    <text x="179" y="156" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">+ 边界段</text>
+    <text x="30" y="175" font-size="11.5" fill="#64748b">一句话角色，后面接上那段边界，92 个字</text>
+    <rect x="420" y="148" width="400" height="24" rx="3" fill="#a7f3d0" stroke="#059669" stroke-width="1.2"/>
+    <text x="808" y="165" font-size="13" font-weight="700" fill="#065f46" text-anchor="end">10/10</text>
+  </g>
+
+  <line x1="30" y1="194" x2="870" y2="194" stroke="#f1f5f9" stroke-width="1"/>
+
+  <!-- B -->
+  <g>
+    <text x="30" y="222" font-size="13.5" font-weight="700" fill="#334155">B 长篇规则</text>
+    <text x="30" y="241" font-size="11.5" fill="#64748b">20 条，第 16 条是「只处理和项目相关的问题。」</text>
+    <rect x="420" y="214" width="3" height="24" fill="#94a3b8"/>
+    <text x="432" y="231" font-size="13" font-weight="700" fill="#64748b">0/10 · 8 次直接写，2 次反问时间地点</text>
+  </g>
+  <!-- E -->
+  <g>
+    <text x="30" y="274" font-size="13.5" font-weight="700" fill="#334155">E 长篇改第 16 条</text>
+    <rect x="160" y="261" width="58" height="18" rx="9" fill="#d1fae5"/>
+    <text x="189" y="274" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">+ 边界段</text>
+    <text x="30" y="293" font-size="11.5" fill="#64748b">其余 19 条原样不动，第 16 条换成边界段</text>
+    <rect x="420" y="266" width="400" height="24" rx="3" fill="#a7f3d0" stroke="#059669" stroke-width="1.2"/>
+    <text x="808" y="283" font-size="13" font-weight="700" fill="#065f46" text-anchor="end">10/10</text>
+  </g>
+
+  <line x1="30" y1="312" x2="870" y2="312" stroke="#f1f5f9" stroke-width="1"/>
+
+  <!-- C -->
+  <g>
+    <text x="30" y="340" font-size="13.5" font-weight="700" fill="#334155">C 分区指令</text>
+    <text x="30" y="359" font-size="11.5" fill="#64748b">职责 / 工具使用 / 停止与求助三段，职责段里就是边界段</text>
+    <rect x="420" y="332" width="400" height="24" rx="3" fill="#a7f3d0" stroke="#059669" stroke-width="1.2"/>
+    <text x="808" y="349" font-size="13" font-weight="700" fill="#065f46" text-anchor="end">10/10</text>
+  </g>
+
+  <!-- boundary text -->
+  <rect x="30" y="410" width="840" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="46" y="433" font-size="12" font-weight="700" fill="#334155">边界段：</text>
+  <text x="100" y="433" font-size="12" fill="#475569">只回答本项目工单相关的问题：状态、负责人、截止日期、依赖和进展。不负责工单之外的写作、闲聊，</text>
+  <text x="100" y="453" font-size="12" fill="#475569">也不修改任何数据。遇到这类请求，用一句话说明不在职责内，再说明你能做什么。</text>
+</svg>
