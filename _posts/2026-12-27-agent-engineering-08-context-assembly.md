@@ -184,5 +184,3 @@ context.Add(new ChatMessage(ChatRole.System, state));
 完整代码在 [agent-engineering-dotnet](https://github.com/JerryLuo5799/agent-engineering-dotnet/tree/main/episodes/ep08-context-assembly?wt.mc_id=MVP_324329)。`show` 命令只打印装配清单，不调用模型，适合用来试自己的挑选规则。
 
 上一篇：[Agent 工程实战（七）：如何保存会话并接着上次聊？](/2026/12/24/agent-engineering-07-sessions/)
-
-下一篇预告：这一篇看的是带哪些内容，还没有管总量。工具一次返回几百条结果，再相关也会把请求撑大。下一篇讲如何给 Agent 做 Token 预算。
